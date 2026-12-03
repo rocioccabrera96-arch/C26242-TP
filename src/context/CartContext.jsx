@@ -18,47 +18,46 @@ export const CartProvider = ({ children }) => {
   const navigate = useNavigate();
   const [cart, setCart] = useState([]);
 
-  const isInCart = (item) => {
-    const inCart = cart.some((element) => element.id === item.id);
-    return inCart;
+  const isInCart = (id) => {
+    return cart.some((element) => element.id === id);
   };
 
-  const addItem = (item) => {
-    if (isInCart(item)) {
-      Swal.fire({
-        title: "Ya está en el carrito 🐾",
-        text: "Este michi ya fue agregado.",
-        icon: "info",
-        timer: 1500,
-        showConfirmButton: false,
-        background: "#fbf4ec",
-        color: "#3e2723",
-      });
-      return;
+  const addItem = (item, quantity = 1) => {
+    if (isInCart(item.id)) {
+      const updatedCart = cart.map((element) =>
+        element.id === item.id
+          ? { ...element, quantity: (element.quantity || 1) + quantity }
+          : element
+      );
+      setCart(updatedCart);
+    } else {
+      setCart([...cart, { ...item, quantity }]);
     }
-    setCart([...cart, item]);
-    Swal.fire({
-      title: "¡Agregado al carrito! 🎉",
-      text: `${item.name} se sumó a tu compra.`,
-      icon: "success",
-      timer: 1400,
-      showConfirmButton: false,
-      background: "#fbf4ec",
-      color: "#3e2723",
-    });
+  };
+
+  const increaseQuantity = (id) => {
+    const updatedCart = cart.map((element) =>
+      element.id === id
+        ? { ...element, quantity: (element.quantity || 1) + 1 }
+        : element
+    );
+    setCart(updatedCart);
+  };
+
+  const decreaseQuantity = (id) => {
+    const updatedCart = cart
+      .map((element) =>
+        element.id === id
+          ? { ...element, quantity: (element.quantity || 1) - 1 }
+          : element
+      )
+      .filter((element) => element.quantity > 0);
+    setCart(updatedCart);
   };
 
   const removeItem = (id) => {
     const updatedCart = cart.filter((element) => element.id !== id);
     setCart(updatedCart);
-    Swal.fire({
-      title: "Producto eliminado ✅",
-      icon: "success",
-      timer: 1200,
-      showConfirmButton: false,
-      background: "#fbf4ec",
-      color: "#3e2723",
-    });
   };
 
   const clearCart = () => {
@@ -66,11 +65,14 @@ export const CartProvider = ({ children }) => {
   };
 
   const getTotalItems = () => {
-    return cart.length;
+    return cart.reduce((acc, element) => acc + (element.quantity || 1), 0);
   };
 
   const getCartTotal = () => {
-    return cart.reduce((acc, element) => acc + element.price, 0);
+    return cart.reduce(
+      (acc, element) => acc + Number(element.price) * (element.quantity || 1),
+      0
+    );
   };
 
   const checkout = async () => {
@@ -110,7 +112,7 @@ export const CartProvider = ({ children }) => {
           id: item.id,
           name: item.name,
           price: item.price,
-          quantity: 1,
+          quantity: item.quantity || 1,
         })),
         total: getCartTotal(),
         date: new Date().toISOString(),
@@ -150,6 +152,8 @@ export const CartProvider = ({ children }) => {
   const values = {
     cart,
     addItem,
+    increaseQuantity,
+    decreaseQuantity,
     clearCart,
     removeItem,
     getCartTotal,
