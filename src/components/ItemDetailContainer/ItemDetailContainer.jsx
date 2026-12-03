@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ItemDetail } from "../ItemDetail/ItemDetail";
+import { getProductById } from "../../services/productsService";
 
 export const ItemDetailContainer = () => {
   const { id } = useParams();
@@ -13,23 +14,10 @@ export const ItemDetailContainer = () => {
     setLoading(true);
     setError(null);
 
-    fetch("/data/products.json")
-      .then((res) => res.json())
-      .then((data) => {
-        // Aquí la profe convierte el id del JSON a String para compararlo con el de la URL
-        const item = data.find((product) => String(product.id) === id);
-        
-        if (item) {
-          setItemDetail(item);
-          return;
-        }
-        
-        // Si no lo encuentra, lanza este error
-        throw new Error("Elemento no encontrado");
-      })
+    getProductById(id)
+      .then((data) => setItemDetail(data))
       .catch((error) => setError(error.message))
       .finally(() => setLoading(false));
-      
   }, [id]);
 
   if (loading) return <p>Cargando...</p>;

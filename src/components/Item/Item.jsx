@@ -1,13 +1,22 @@
 import "./Item.css";
-export const Item = ({ name, price, description, image, children }) => {
+
+export const Item = ({ name, price, description, category, image, children }) => {
+  const formattedCategory = category
+    ? category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()
+    : "";
+
   return (
     <article className="card">
-      <img src={image} />
+      <div className="card-image-wrapper">
+        <img src={image} alt={name} />
+        {formattedCategory && (
+          <span className="card-category">{formattedCategory}</span>
+        )}
+      </div>
       <h3>{name}</h3>
-      <p>{description}</p>
-      <p>${price}</p>
+      <p className="card-description">{description}</p>
+      <p className="card-price">${price}</p>
 
-      {/* Podemos usar children y reutilizar este componente */}
       {children}
     </article>
   );

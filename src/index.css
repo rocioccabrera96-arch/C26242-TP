@@ -5,32 +5,30 @@
 }
 
 :root {
---bg: 
-    radial-gradient(circle at 10% 10%, #4a3f35 0%, transparent 55%), 
-    radial-gradient(circle at 90% 80%, #7a6c5d 0%, transparent 55%), 
-    radial-gradient(circle at 85% 15%, #e6dcd3 0%, transparent 50%), 
-    radial-gradient(circle at 20% 85%, #5c5046 0%, transparent 50%), 
-    #cbbab0; 
-  
---surface: #8a7d72;
-  --card: #f4f0ec; 
-  --border: #a89f96;
-  
-  --text: #362417;
-  --text-secondary: #826654;
-  --disabled: #c7bbb1;
+  --bg: radial-gradient(circle at 12% 15%, #fff9f2 0%, transparent 55%),
+        radial-gradient(circle at 88% 82%, #f3e2d2 0%, transparent 55%),
+        #fbf4ec;
 
-  --primary: #d47033;
-  --primary-hover: #b55b25;
-  
-  --success: #5eb075;
-  --danger: #d64d4d;
+  --surface: #e6ccb2;
+  --card: #ffffff;
+  --border: #dcc3ab;
+
+  --text: #3e2723;
+  --text-secondary: #6d4c41;
+  --disabled: #d7ccc8;
+
+  --primary: #d97736;
+  --primary-hover: #bf6124;
+
+  --success: #52a368;
+  --danger: #d9534f;
 }
+
 body {
   background: var(--bg);
   background-attachment: fixed;
   color: var(--text);
-  font-family: system-ui, sans-serif;
+  font-family: "Nunito", "Quicksand", system-ui, sans-serif;
 }
 
 #root {
@@ -48,6 +46,7 @@ main {
 h1 {
   text-align: center;
   margin-bottom: 2rem;
+  color: var(--text);
 }
 
 img {
@@ -90,13 +89,19 @@ a {
 
 .btn {
   border: none;
-  border-radius: 8px;
-  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
   cursor: pointer;
   font: inherit;
-  color: #1f2937;
-  transition: 0.25s;
+  font-weight: 600;
+  color: #3e2723;
+  transition: transform 0.15s ease, background-color 0.25s ease, filter 0.25s ease;
 }
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
 .bg-primary,
 .bg-success,
 .bg-delete {
@@ -108,11 +113,11 @@ a {
 }
 
 .bg-success:hover {
-  filter: brightness(0.9);
+  filter: brightness(0.92);
 }
 
 .bg-delete:hover {
-  filter: brightness(0.9);
+  filter: brightness(0.92);
 }
 
 .btn:disabled {

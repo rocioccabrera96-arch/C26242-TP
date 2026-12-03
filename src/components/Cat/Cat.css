@@ -1,0 +1,728 @@
+.cat-meteor-entry {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  animation: meteor-fall-rtl 4s cubic-bezier(0.22, 0.85, 0.35, 1) forwards;
+}
+
+.meteor-aura {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meteor-outer-glow {
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 179, 0.85) 0%,
+    rgba(255, 152, 0, 0.5) 45%,
+    rgba(230, 81, 0, 0) 75%
+  );
+  filter: blur(6px);
+}
+
+.meteor-fire-shield {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  left: -6px;
+  bottom: -4px;
+  border-radius: 50%;
+  border-left: 6px solid rgba(255, 248, 225, 0.95);
+  border-bottom: 5px solid rgba(255, 183, 77, 0.85);
+  filter: blur(2px);
+}
+
+.meteor-flame-tail {
+  position: absolute;
+  width: 260px;
+  height: 62px;
+  left: 36px;
+  bottom: 36px;
+  transform: rotate(-38deg);
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(
+    270deg,
+    rgba(120, 53, 15, 0) 0%,
+    rgba(234, 88, 12, 0.45) 35%,
+    rgba(249, 115, 22, 0.85) 75%,
+    rgba(254, 240, 138, 0.98) 100%
+  );
+  filter: blur(5px);
+}
+
+.meteor-core-tail {
+  position: absolute;
+  width: 155px;
+  height: 26px;
+  left: 36px;
+  bottom: 38px;
+  transform: rotate(-38deg);
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(253, 224, 71, 0.85) 60%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  filter: blur(2px);
+}
+
+.meteor-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 8px #f97316, 0 0 14px #ea580c;
+  animation: spark-trail 0.55s infinite alternate ease-in-out;
+}
+
+.spark-1 {
+  left: 95px;
+  bottom: 72px;
+}
+
+.spark-2 {
+  left: 135px;
+  bottom: 112px;
+  width: 5px;
+  height: 5px;
+  animation-delay: 0.2s;
+}
+
+.spark-3 {
+  left: 115px;
+  bottom: 62px;
+  width: 6px;
+  height: 6px;
+  animation-delay: 0.35s;
+}
+
+@keyframes spark-trail {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(18px, -16px) scale(0.3);
+    opacity: 0.2;
+  }
+}
+
+@keyframes meteor-fall-rtl {
+  0% {
+    transform: translate(92vw, -70px) rotate(-32deg) scale(0.75);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    transform: translate(calc(16vw - 38px), calc(86vh - 38px)) rotate(8deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(16vw - 38px), calc(86vh - 38px)) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.meteor-crater-container {
+  position: fixed;
+  left: calc(16vw - 95px);
+  top: calc(86vh - 14px);
+  pointer-events: none;
+  z-index: 9997;
+  animation: crater-dissolve 5.5s ease-in-out forwards;
+}
+
+.meteor-crater-svg {
+  display: block;
+  overflow: visible;
+}
+
+.crater-ember-glow {
+  animation: ember-cool 3s ease-out forwards;
+}
+
+@keyframes ember-cool {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.crater-smoke {
+  position: absolute;
+  left: 72px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(120, 113, 108, 0.45) 0%,
+    rgba(120, 113, 108, 0) 70%
+  );
+  filter: blur(5px);
+  animation: smoke-rise 3.4s ease-out forwards;
+}
+
+.smoke-2 {
+  left: 96px;
+  width: 28px;
+  height: 28px;
+  animation-delay: 0.35s;
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-55px) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes crater-dissolve {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  7% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  14% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.03);
+    opacity: 0;
+  }
+}
+
+.cat-follower {
+  position: fixed;
+  top: -38px;
+  left: -38px;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.pupa-cat-svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(35, 39, 44, 0.32));
+}
+
+.pupa-tail {
+  transform-origin: 98px 98px;
+  animation: tail-wag 1.1s infinite ease-in-out;
+}
+
+@keyframes tail-wag {
+  0%, 100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+.pupa-head-group {
+  transform-origin: 70px 76px;
+  animation: head-bob 1.8s infinite ease-in-out;
+}
+
+@keyframes head-bob {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-1.5px);
+  }
+}
+
+.pupa-ear-left {
+  transform-origin: 49px 44px;
+  animation: ear-twitch-left 3.2s infinite ease-in-out;
+}
+
+.pupa-ear-right {
+  transform-origin: 91px 44px;
+  animation: ear-twitch-right 3.8s infinite ease-in-out;
+}
+
+@keyframes ear-twitch-left {
+  0%, 88%, 100% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(-12deg);
+  }
+  96% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes ear-twitch-right {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  89% {
+    transform: rotate(12deg);
+  }
+  94% {
+    transform: rotate(-4deg);
+  }
+}
+
+.cat-running .pupa-tail {
+  animation: tail-wag 0.28s infinite ease-in-out;
+}
+
+.cat-running .pupa-head-group {
+  animation: head-run 0.28s infinite alternate ease-in-out;
+}
+
+@keyframes head-run {
+  from {
+    transform: rotate(-6deg) translateY(1px);
+  }
+  to {
+    transform: rotate(6deg) translateY(-3px);
+  }
+}
+
+.cat-running .pupa-body-group {
+  transform-origin: 70px 96px;
+  animation: body-stretch 0.28s infinite alternate ease-in-out;
+}
+
+@keyframes body-stretch {
+  from {
+    transform: scale(1.06, 0.94) translateY(1px);
+  }
+  to {
+    transform: scale(0.95, 1.06) translateY(-4px);
+  }
+}
+
+.cat-running .pupa-paw-left {
+  animation: paw-step-left 0.28s infinite alternate ease-in-out;
+}
+
+.cat-running .pupa-paw-right {
+  animation: paw-step-right 0.28s infinite alternate ease-in-out;
+}
+
+@keyframes paw-step-left {
+  from {
+    transform: translate(-5px, -5px) rotate(-15deg);
+  }
+  to {
+    transform: translate(5px, 1px) rotate(10deg);
+  }
+}
+
+@keyframes paw-step-right {
+  from {
+    transform: translate(5px, 1px) rotate(10deg);
+  }
+  to {
+    transform: translate(-5px, -5px) rotate(-15deg);
+  }
+}
+
+.cat-scratching .pupa-cat-svg {
+  animation: cat-play-tilt 0.35s infinite alternate ease-in-out;
+}
+
+.cat-left.cat-scratching .pupa-cat-svg {
+  animation: cat-play-tilt-left 0.35s infinite alternate ease-in-out;
+}
+
+@keyframes cat-play-tilt {
+  from {
+    transform: rotate(8deg) translateY(0);
+  }
+  to {
+    transform: rotate(15deg) translateY(-4px);
+  }
+}
+
+@keyframes cat-play-tilt-left {
+  from {
+    transform: scaleX(-1) rotate(8deg) translateY(0);
+  }
+  to {
+    transform: scaleX(-1) rotate(15deg) translateY(-4px);
+  }
+}
+
+.cat-scratching .pupa-paw-left {
+  animation: paw-scratch-left 0.16s infinite alternate ease-in-out;
+}
+
+.cat-scratching .pupa-paw-right {
+  animation: paw-scratch-right 0.16s infinite alternate ease-in-out;
+}
+
+@keyframes paw-scratch-left {
+  from {
+    transform: translate(8px, -14px) rotate(-35deg);
+  }
+  to {
+    transform: translate(14px, -4px) rotate(15deg);
+  }
+}
+
+@keyframes paw-scratch-right {
+  from {
+    transform: translate(14px, -4px) rotate(15deg);
+  }
+  to {
+    transform: translate(8px, -14px) rotate(-35deg);
+  }
+}
+
+.cat-scratching .pupa-tail {
+  animation: tail-wag 0.22s infinite ease-in-out;
+}
+
+.cat-heart {
+  position: absolute;
+  top: -14px;
+  left: 28px;
+  font-size: 1.1rem;
+  animation: heart-float 0.8s infinite ease-in-out;
+}
+
+@keyframes heart-float {
+  0%, 100% {
+    transform: translateY(0) scale(0.9);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.2);
+  }
+}
+
+.cat-think {
+  position: absolute;
+  top: -18px;
+  left: 22px;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  animation: think-float 1.2s infinite ease-in-out;
+}
+
+@keyframes think-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg) scale(0.95);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg) scale(1.08);
+  }
+}
+
+.pupa-thinking-hand {
+  display: none;
+}
+
+.cat-thinking .pupa-thinking-hand {
+  display: inline;
+  animation: hand-chin-nod 1.4s infinite ease-in-out;
+  transform-origin: 69px 91px;
+}
+
+@keyframes hand-chin-nod {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(-1.5px);
+  }
+}
+
+.cat-thinking .pupa-paw-left {
+  display: none;
+}
+
+.cat-thinking .pupa-eye-pupils {
+  transform: translate(1.2px, -2.2px);
+}
+
+.cat-thinking .pupa-head-group {
+  transform-origin: 70px 76px;
+  animation: head-think 1.3s infinite ease-in-out;
+}
+
+@keyframes head-think {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-14deg) translateY(-1px);
+  }
+}
+
+.cat-thinking .pupa-tail {
+  animation: tail-wag 2.2s infinite ease-in-out;
+}
+
+.pupa-eyes-closed,
+.pupa-sleep-tail {
+  display: none;
+}
+
+.cat-sleeping .pupa-eyes-open,
+.cat-sleeping .pupa-tail,
+.cat-sleeping .pupa-paw-left,
+.cat-sleeping .pupa-paw-right {
+  display: none;
+}
+
+.cat-sleeping .pupa-eyes-closed,
+.cat-sleeping .pupa-sleep-tail {
+  display: inline;
+}
+
+.cat-sleeping .pupa-cat-svg {
+  animation: cat-nap-curled 2.6s infinite ease-in-out;
+}
+
+.cat-left.cat-sleeping .pupa-cat-svg {
+  animation: cat-nap-curled-left 2.6s infinite ease-in-out;
+}
+
+@keyframes cat-nap-curled {
+  0%, 100% {
+    transform: translateY(10px) scale(1.06, 0.86);
+  }
+  50% {
+    transform: translateY(8px) scale(1.1, 0.9);
+  }
+}
+
+@keyframes cat-nap-curled-left {
+  0%, 100% {
+    transform: scaleX(-1) translateY(10px) scale(1.06, 0.86);
+  }
+  50% {
+    transform: scaleX(-1) translateY(8px) scale(1.1, 0.9);
+  }
+}
+
+.cat-sleeping .pupa-head-group {
+  transform-origin: 70px 76px;
+  animation: head-nap 2.6s infinite ease-in-out;
+}
+
+@keyframes head-nap {
+  0%, 100% {
+    transform: translateY(6px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(8deg);
+  }
+}
+
+.cat-zzz {
+  position: absolute;
+  top: -12px;
+  left: 34px;
+  font-size: 1rem;
+  animation: zzz-float 2.2s infinite ease-in-out;
+}
+
+@keyframes zzz-float {
+  0% {
+    transform: translate(0, 4px) scale(0.75);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(6px, -6px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(12px, -16px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.cat-excited .pupa-cat-svg {
+  animation: cat-happy-hop 0.32s infinite alternate ease-in-out;
+}
+
+.cat-left.cat-excited .pupa-cat-svg {
+  animation: cat-happy-hop-left 0.32s infinite alternate ease-in-out;
+}
+
+@keyframes cat-happy-hop {
+  from {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+  to {
+    transform: translateY(-12px) scale(0.96, 1.05);
+  }
+}
+
+@keyframes cat-happy-hop-left {
+  from {
+    transform: scaleX(-1) translateY(0) scale(1.04, 0.96);
+  }
+  to {
+    transform: scaleX(-1) translateY(-12px) scale(0.96, 1.05);
+  }
+}
+
+.cat-excited .pupa-tail {
+  animation: tail-wag 0.2s infinite ease-in-out;
+}
+
+.cat-perched .pupa-cat-svg {
+  animation: cat-curious-look 1.6s infinite ease-in-out;
+}
+
+.cat-left.cat-perched .pupa-cat-svg {
+  animation: cat-curious-look-left 1.6s infinite ease-in-out;
+}
+
+@keyframes cat-curious-look {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes cat-curious-look-left {
+  0%, 100% {
+    transform: scaleX(-1) rotate(-4deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(6deg);
+  }
+}
+
+.landing-ring {
+  position: absolute;
+  top: 30px;
+  left: 12px;
+  width: 54px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #f97316;
+  animation: ring-expand 0.7s ease-out forwards;
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.cat-landing .pupa-cat-svg {
+  animation: cat-squish 0.65s ease-out;
+}
+
+@keyframes cat-squish {
+  0% {
+    transform: scale(1.28, 0.72);
+  }
+  45% {
+    transform: scale(0.88, 1.16) translateY(-16px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+.cat-left .pupa-cat-svg {
+  transform: scaleX(-1);
+}
+
+.cat-running .pupa-cat-svg {
+  animation: cat-bounce 0.28s infinite alternate ease-in-out;
+}
+
+.cat-idle .pupa-cat-svg {
+  animation: cat-breathe 1.8s infinite ease-in-out;
+}
+
+@keyframes cat-bounce {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+.cat-left.cat-running .pupa-cat-svg {
+  animation: cat-bounce-left 0.28s infinite alternate ease-in-out;
+}
+
+@keyframes cat-bounce-left {
+  from {
+    transform: scaleX(-1) translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: scaleX(-1) translateY(-9px) rotate(5deg);
+  }
+}
+
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.cat-left.cat-idle .pupa-cat-svg {
+  animation: cat-breathe-left 1.8s infinite ease-in-out;
+}
+
+@keyframes cat-breathe-left {
+  0%, 100% {
+    transform: scaleX(-1) scale(1);
+  }
+  50% {
+    transform: scaleX(-1) scale(1.04);
+  }
+}
+
+@media (max-width: 768px) {
+  .cat-follower,
+  .cat-meteor-entry,
+  .meteor-crater-container {
+    display: none;
+  }
+}

@@ -5,29 +5,39 @@
 }
 
 .nav-list a {
-  font-weight: 500;
-  transition: 0.25s;
+  font-weight: 600;
+  transition: color 0.25s ease, transform 0.2s ease;
 }
 
 .nav-list a:hover {
   color: var(--primary);
 }
 
-.incart {
-  margin-left: 0.4rem;
+.nav-cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
 
+.cart-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.nav-cart-link:hover .cart-icon {
+  transform: scale(1.1);
+}
+
+.incart {
+  margin-left: 0.2rem;
   width: 22px;
   height: 22px;
-
   display: inline-flex;
   justify-content: center;
   align-items: center;
-
   border-radius: 50%;
-
   background: var(--primary);
   color: white;
-
   font-size: 0.75rem;
   font-weight: bold;
 }

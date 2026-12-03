@@ -12,12 +12,12 @@ import { getAuth } from "firebase/auth";
 //📚En este proyecto educativo, por simplicidad para todos, lo utilizamos asi
 //👉A futuro lo reemplazarían por variables de entorno y archivo .env😉
 const firebaseConfig = {
-  apiKey: "AIzaSyCJdaxMSmRcwTdDS10GZbcXyEOMgrlF2Ts",
-  authDomain: "tp-c26122.firebaseapp.com",
-  projectId: "tp-c26122",
-  storageBucket: "tp-c26122.firebasestorage.app",
-  messagingSenderId: "280456659694",
-  appId: "1:280456659694:web:2f3201d78e64a2299be9ff",
+  apiKey: "AIzaSyBt5QhOm-OZ4lj7ocyZakxo5AUWkgrJ1aM",
+  authDomain: "pupast-tp.firebaseapp.com",
+  projectId: "pupast-tp",
+  storageBucket: "pupast-tp.firebasestorage.app",
+  messagingSenderId: "547844770404",
+  appId: "1:547844770404:web:c6188fd90e3315061ced71"
 };
 
 // Initialize Firebase

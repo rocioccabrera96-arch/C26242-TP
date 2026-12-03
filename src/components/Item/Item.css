@@ -2,12 +2,10 @@
   width: 20rem;
   display: flex;
   flex-direction: column;
-
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-
   transition: 0.25s;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
@@ -18,26 +16,60 @@
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
 }
 
-.card img {
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 18rem;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.card-image-wrapper img {
   width: 100%;
   height: 18rem;
   object-fit: cover;
+  display: block;
+}
+
+.card-category {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(251, 244, 236, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #3e2723;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.75);
 }
 
 .card h3 {
   padding: 1rem 1rem 0.4rem;
   font-size: 1.35rem;
   color: var(--text);
+  text-align: center;
+  width: 100%;
 }
 
-.card p:first-of-type {
+.card-description {
   padding: 0 1rem;
   color: var(--text-secondary);
   line-height: 1.5;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.card p:last-of-type {
+.card-price {
   padding: 1rem;
   font-size: 1.35rem;
   font-weight: 700;
@@ -46,12 +78,4 @@
 
 .card button {
   margin: 0 1rem 1rem;
-}
-
-.card p:first-of-type {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }

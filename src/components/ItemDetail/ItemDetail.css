@@ -1,11 +1,87 @@
 .detail-wrapper {
-  max-width: 20rem;
-  margin: auto;
+  max-width: 22rem;
+  margin: 2rem auto;
 }
 
-.detail-wrapper .card p:first-of-type {
+.detail-wrapper .card .card-description {
   display: block;
   overflow: visible;
   line-clamp: unset;
   -webkit-box-orient: initial;
+}
+
+.detail-quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1rem 0;
+  background-color: #f3e2d2;
+  padding: 0.95rem 1.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.detail-qty-btn {
+  position: relative;
+  width: 34px;
+  height: 28px;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  border: none;
+  background-color: #d97736;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.detail-qty-btn::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 6px;
+  width: 8px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: inherit;
+  box-shadow: 14px 0 0 0 #d97736;
+  transition: box-shadow 0.2s ease;
+}
+
+.detail-qty-btn::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 7px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: inherit;
+  transform: rotate(-20deg);
+  box-shadow: 31px 11px 0 0 #d97736;
+  transition: box-shadow 0.2s ease;
+}
+
+.detail-qty-btn:hover {
+  background-color: #bf6124;
+  transform: scale(1.1);
+}
+
+.detail-qty-btn:hover::before {
+  box-shadow: 14px 0 0 0 #bf6124;
+}
+
+.detail-qty-btn:hover::after {
+  box-shadow: 31px 11px 0 0 #bf6124;
+}
+
+.detail-qty-value {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #3e2723;
+  min-width: 1.5rem;
+  text-align: center;
 }
